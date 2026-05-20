@@ -1,0 +1,52 @@
+# ====================================================================
+# Antigravity Remote Control Repository Ignored Files
+# ====================================================================
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# JVM/Java/Android Heap Dumps
+*.hprof
+*.log
+
+# Gradle files
+.gradle/
+build/
+**/build/
+app/build/
+local.properties
+.navigation/
+
+# Android Studio / IntelliJ IDEA
+.idea/
+*.iml
+*.ipr
+*.iws
+.idea/workspace.xml
+.idea/tasks.xml
+.idea/gradle.xml
+.idea/assetWizardSettings.xml
+.idea/dictionaries
+.idea/libraries
+
+# Compiled Android Artifacts
+*.apk
+*.ap_
+*.aab
+*.dex
+*.class
+
+# Node.js / Bridge Server
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.env
+package-lock.json
+
+# Temporary / Cache Files
+.tmp/
+.temp/
+dist/
+out/

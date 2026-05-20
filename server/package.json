@@ -1,0 +1,19 @@
+{
+  "name": "antigravity-bridge",
+  "version": "1.0.0",
+  "description": "Bridge server to allow remote control of Antigravity workspace and host machine",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "nodemon index.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.19.2",
+    "systeminformation": "^5.22.4",
+    "ws": "^8.16.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.0"
+  }
+}
