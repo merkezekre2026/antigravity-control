@@ -5,15 +5,15 @@
 [![Node.js](https://img.shields.io/badge/Node.js-18%2B-green.svg?style=flat&logo=node.js)](https://nodejs.org)
 [![License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-Antigravity Remote Control, macOS/Linux host sisteminizi uzaktan izlemenizi, yönetmenizi ve aktif **Google Antigravity AI** asistan oturumlarını mobil cihazınız üzerinden kontrol etmenizi sağlayan yüksek performanslı ve modern bir uzaktan kontrol aracıdır.
+Antigravity Remote Control is a high-performance, modern remote management and monitoring suite designed for host systems (macOS/Linux) and active **Google Antigravity AI** assistant sessions. 
 
-Bu paket, **Kotlin & Jetpack Compose** ile yazılmış modern bir Android uygulamasını ve host sistemde çalışan hafif bir **Node.js (Express & WebSocket)** köprü sunucusunu içerir.
+The suite comprises a native Android application built with **Kotlin & Jetpack Compose (Material 3)** and a lightweight **Node.js (Express & WebSockets)** Bridge Server running on the host machine.
 
 ---
 
-## 🏗️ Sistem Mimarisi
+## 🏗️ System Architecture
 
-Sistem, mobil istemcinin (Android) yerel ağ üzerindeki köprü sunucusu (Bridge Server) aracılığıyla host işletim sistemine ve Antigravity "Brain" oturum verilerine erişmesi prensibiyle çalışır.
+The mobile client (Android) communicates with the remote host via the Node.js Bridge Server over the local network using REST HTTP endpoints and WebSockets for real-time telemetry stream.
 
 ```mermaid
 graph TD
@@ -37,90 +37,90 @@ graph TD
 
 ---
 
-## 🌟 Öne Çıkan Özellikler
+## 🌟 Key Features
 
-### 1. 🧠 Google Antigravity Canlı Telemetri ve Mesajlaşma (AI Agent)
-* **Canlı Sohbet Günlüğü**: Google Antigravity asistanı ile gerçekleştirdiğiniz tüm konuşmaları kullanıcı (Electric Cyan) ve asistan (Cosmic Purple) renk vurgulu modern sohbet balonları ile canlı olarak izleyin.
-* **Canlı Mesaj Gönderme (Live Message Injection)**: Mobil uygulama üzerinden asistan oturumuna doğrudan talimat gönderin. Köprü sunucusu, asistanın `transcript.jsonl` dosyasını otomatik olarak parse ederek mesajınızı güvenli bir şekilde oturum geçmişine ekler ve asistan tarafından anında işlenmesini sağlar.
-* **Dinamik Görev Listesi**: Asistanın `task.md` kontrol listesini gerçek zamanlı olarak takip edin. Tamamlanan görevler yeşil onay işaretleriyle, aktif çalışan görevler ise dönen neon halkalar eşliğinde gösterilir.
+### 1. 🧠 Google Antigravity Session Telemetry & Messaging (AI Agent Tab)
+* **Live Chat History**: Monitor full dialogues between the user and the AI assistant in real-time, rendered as styled chat bubbles (Electric Cyan for User, Cosmic Purple for the Antigravity Agent) with distinct avatars. Automatically scrolls to the latest message.
+* **Live Message Injection (Send Message)**: Command the assistant directly from the mobile app. The Bridge Server parses `transcript.jsonl`, increments the active step index, appends the new `USER_INPUT` request, and enables the host AI session to instantly ingest your new instruction!
+* **Dynamic Task Tracker**: Follow the active checklist parsed from host `task.md`. Completed items are marked with green checkmarks, active tasks pulse with neon cyan glows and feature an animated rotating reload icon, and pending tasks display as empty checkpoints.
 
-### 📊 2. Sistem İzleme & Kontrol Paneli (Dashboard)
-* **Gerçek Zamanlı Metrikler**: İşlemci (CPU), Bellek (RAM) ve Depolama (Disk) kullanım oranlarını neon renkli halka grafiklerle anlık izleyin.
-* **Ajan Durum Yönetimi**: Asistan durumunu (`Idle`, `Thinking`, `Coding`, `Running Tests`, `Error`) mobil cihazdan manuel olarak güncelleyin veya sunucuyu uzaktan güvenli bir şekilde kapatın.
+### 📊 2. System Monitoring & Control (Dashboard)
+* **Real-time Diagnostics**: Track CPU utilization, RAM usage, and primary disk storage using animated, glowing circular progress charts.
+* **Remote Commands**: Manually override the assistant state (`Idle`, `Thinking`, `Coding`, `Running Tests`, `Error`) or remotely trigger a secure server shutdown.
 
-### 🐚 3. WebSocket Etkileşimli Terminal (Remote Shell)
-* WebSocket protokolü üzerinden host makinenin varsayılan kabuğuna (`zsh` veya `sh`) doğrudan bağlanın.
-* Mobil klavye üzerinden girilen komutları standart girdi/çıktı (stdin/stdout) akışlarıyla tam etkileşimli olarak çalıştırın.
+### 🐚 3. Interactive WebSockets Remote Terminal
+* Connect directly to the host's default shell (`zsh` or `sh`) over real-time WebSockets.
+* Full-featured interactive terminal with monospace fonts that forwards mobile inputs (stdin) and streams console outputs (stdout/stderr) instantly.
 
-### 📂 4. Dosya Gezgini & Kod Editörü (Workspace Explorer)
-* Proje dizinini hiyerarşik bir ağaç yapısında tarayın.
-* Dilediğiniz metin veya kod dosyasını mobil cihazınızda açarak tam ekran kod editörüyle düzenleyin ve değişiklikleri host makineye anında kaydedin.
+### 📂 4. Workspace Explorer & Code Editor
+* Browse the workspace directory tree structure on your mobile device.
+* Open any text or source file inside a full-screen code editor dialog, modify code on your phone, and save changes back to the host machine instantly.
 
 ---
 
-## 🚀 Hızlı Başlangıç
+## 🚀 Quick Start
 
-### 1. Köprü Sunucusunu (Bridge Server) Çalıştırın
+### 1. Start the Bridge Server
 
-Host makinenizde `server` klasörüne gidin, bağımlılıkları yükleyin ve sunucuyu başlatın:
+On your host machine, navigate to the `server` directory, install dependencies, and run:
 
 ```bash
 cd server
 npm install
 npm start
 ```
-*Sunucu varsayılan olarak `3000` portundan yayına başlayacak ve konsola ağ adreslerini yazdıracaktır.*
+*The server will boot and print the local network address (default port `3000`).*
 
-### 2. Android Uygulamasını Açın ve Derleyin
+### 2. Run the Android App
 
-1. **Android Studio**'yu açın.
-2. **Open Project** seçeneği ile `android` klasörünü projeye dahil edin.
-3. Gradle senkronizasyonunun tamamlanmasını bekleyin.
-4. Cihazınızı bağlayın veya emülatörü başlatarak uygulamayı çalıştırın.
-5. Bağlantı ekranında bilgisayarınızın yerel IP adresini (örn: `192.168.1.2`) ve `3000` portunu yazarak **Connect** butonuna basın.
+1. Open **Android Studio**.
+2. Click **Open Project** and choose the `android` folder.
+3. Wait for the Gradle sync to complete.
+4. Connect a physical Android device (on the same Wi-Fi network) or launch an emulator, and run the app.
+5. In the Connection Screen, enter your computer's local IP address (e.g. `192.168.1.2`) and port `3000`, then click **Connect**!
 
 ---
 
-## 📂 Proje Yapısı
+## 📂 Project Structure
 
 ```text
 AG-Mobile/
-├── android/               # Jetpack Compose kullanan yerel Android Projesi
+├── android/               # Native Android Project using Jetpack Compose
 │   ├── app/
 │   │   ├── build.gradle.kts
 │   │   └── src/main/java/com/antigravity/control/
-│   │       ├── data/      # Veri modelleri ve REST yanıt yapıları
-│   │       ├── network/   # OkHttp İstemcisi ve WebSocket bağlantısı
-│   │       └── ui/        # Material 3 Ekranları (Dashboard, Chat, Terminal vb.)
+│   │       ├── data/      # Data models and API response mappings
+│   │       ├── network/   # OkHttp REST client and WebSocket listeners
+│   │       └── ui/        # Material 3 UI screens (Dashboard, Chat, Terminal, etc.)
 │   └── build.gradle.kts
-├── server/                # Node.js Express ve WebSocket Köprü Sunucusu
-│   ├── index.js           # Sistem metrikleri, terminal yönetimi ve dosya API'leri
+├── server/                # Node.js Express & WebSocket Bridge Server
+│   ├── index.js           # Core system metrics, terminal pty, and file APIs
 │   └── package.json
-└── .gitignore             # Git dışı bırakılacak dosyalar listesi
+└── .gitignore             # Global git exclusions list
 ```
 
 ---
 
-## 🛠️ Teknolojiler & Bağımlılıklar
+## 🛠️ Technology Stack & Libraries
 
-- **Android / Kotlin**: 
-  - Jetpack Compose (Modern Bildirimsel Arayüz Tasarımı)
-  - Navigation Compose (Sekmeli Sayfalar Arası Geçiş)
-  - OkHttp3 (Asenkron HTTP ve WebSocket İletişimi)
-  - Gson (JSON Serileştirme/Serileştirmeden Çıkarma)
+- **Android (Kotlin)**:
+  - Jetpack Compose (Declarative UI)
+  - Navigation Compose (Navigation graph)
+  - OkHttp3 (Asynchronous HTTP and WebSockets)
+  - Gson (JSON serialization)
 - **Node.js (Backend)**:
-  - Express.js (REST API Katmanı)
-  - ws (WebSocket Sunucusu)
-  - systeminformation (CPU, RAM ve Disk Metrikleri)
+  - Express.js (REST APIs)
+  - ws (WebSockets layer)
+  - systeminformation (Operating system diagnostics)
 
 ---
 
-## 🔒 Güvenlik Notu
+## 🔒 Security Note
 
-Köprü sunucusu dosya yazma/okuma ve terminal kabuğu çalıştırma yetkilerine sahip olduğundan, yalnızca güvenli ve yerel ağlarda (Wi-Fi/VPN) çalıştırılması önerilir. Sunucu, dizin dışına çıkmayı (Directory Traversal) engelleyecek güvenlik kontrollerine sahiptir.
+Since the Bridge Server allows command execution and file system manipulation, it is strongly advised to run it only inside trusted local networks (Wi-Fi/VPN). The server includes directory traversal check mechanisms to prevent operations outside the project workspace.
 
 ---
 
-## 📄 Lisans
+## 📄 License
 
-Bu proje **MIT Lisansı** altında lisanslanmıştır. Detaylar için [LICENSE](LICENSE) dosyasını inceleyebilirsiniz.
+This project is licensed under the **MIT License**. See the [LICENSE](LICENSE) file for more details.
