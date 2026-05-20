@@ -17,10 +17,10 @@ The mobile client (Android) communicates with the remote host via the Node.js Br
 
 ```mermaid
 graph TD
-    subgraph Mobile Device (Android)
+    subgraph MobileDevice ["Mobile Device (Android)"]
         App[Antigravity Mobile App]
     end
-    subgraph Remote Host (macOS/Linux)
+    subgraph RemoteHost ["Remote Host (macOS/Linux)"]
         Server[Bridge Server: Port 3000]
         Workspace[Workspace Folder]
         OS[Terminal & System CPU/RAM]
